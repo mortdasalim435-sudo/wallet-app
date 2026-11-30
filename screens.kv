@@ -1,0 +1,119 @@
+<LoginScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 30
+        spacing: 15
+
+        Label:
+            text: "تسجيل الدخول"
+            font_size: 28
+            bold: True
+            size_hint_y: None
+            height: 60
+
+        TextInput:
+            id: phone_field
+            hint_text: "رقم الهاتف"
+            input_filter: "int"
+            multiline: False
+            size_hint_y: None
+            height: 50
+
+        TextInput:
+            id: password_field
+            hint_text: "كلمة السر"
+            password: True
+            multiline: False
+            size_hint_y: None
+            height: 50
+
+        Label:
+            text: root.error_message
+            color: 1, 0, 0, 1
+            size_hint_y: None
+            height: 30
+
+        Button:
+            text: "تسجيل الدخول"
+            size_hint_y: None
+            height: 55
+            background_color: 0.3, 0.25, 0.5, 1
+            on_release: root.login(phone_field.text, password_field.text)
+
+        Button:
+            text: "تسجيل حساب جديد"
+            size_hint_y: None
+            height: 45
+            background_color: 0, 0, 0, 0
+            color: 0.3, 0.25, 0.5, 1
+            on_release: root.manager.current = "register"
+
+
+<RegisterScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 30
+        spacing: 15
+
+        Label:
+            text: "تسجيل حساب جديد"
+            font_size: 28
+            bold: True
+            size_hint_y: None
+            height: 60
+
+        TextInput:
+            id: name_field
+            hint_text: "الاسم الكامل"
+            multiline: False
+            size_hint_y: None
+            height: 50
+
+        TextInput:
+            id: phone_field
+            hint_text: "رقم الهاتف"
+            input_filter: "int"
+            multiline: False
+            size_hint_y: None
+            height: 50
+
+        TextInput:
+            id: password_field
+            hint_text: "كلمة السر"
+            password: True
+            multiline: False
+            size_hint_y: None
+            height: 50
+
+        Label:
+            text: root.error_message
+            color: 1, 0, 0, 1
+            size_hint_y: None
+            height: 30
+
+        Label:
+            text: root.success_message
+            color: 0, 0.6, 0, 1
+            size_hint_y: None
+            height: 30
+
+        Button:
+            text: "إنشاء الحساب"
+            size_hint_y: None
+            height: 55
+            background_color: 0.3, 0.25, 0.5, 1
+            on_release: root.register(phone_field.text, password_field.text, name_field.text)
+
+        Button:
+            text: "لديك حساب؟ تسجيل الدخول"
+            size_hint_y: None
+            height: 45
+            background_color: 0, 0, 0, 0
+            color: 0.3, 0.25, 0.5, 1
+            on_release: root.manager.current = "login"
+
+
+<HomeScreen>:
+    BoxLayout:
+        Label:
+            text: "الصفحة الرئيسية - قيد الإنشاء"
